@@ -21,13 +21,13 @@ import play.api.libs.json._
 sealed trait Band
 
 object Band {
-  // Historical bands - before 1 April 2026
+  // Historical bands - before 2026
   case object Small extends Band
   case object Medium extends Band
   case object Large extends Band
   case object VeryLarge extends Band
 
-  // New bands - from 1 April 2026
+  // New bands - 2026 onwards
   case object A extends Band
   case object B extends Band
   case object C extends Band
