@@ -16,7 +16,7 @@
 
 package uk.gov.hmrc.economiccrimelevyreturns.models.integrationframework
 
-import play.api.libs.json.{Format, JsError, JsResult, JsString, JsSuccess, JsValue, Json, OFormat}
+import play.api.libs.json.{Json, OFormat}
 import uk.gov.hmrc.economiccrimelevyreturns.models.Band
 
 final case class EclReturnDetails(
@@ -28,45 +28,8 @@ final case class EclReturnDetails(
   returnDate: String
 )
 
-//object EclReturnDetails {
-//  implicit val format: OFormat[EclReturnDetails] = Json.format[EclReturnDetails]
-//}
-
 object EclReturnDetails {
-
-  private val apiBandFormat: Format[Band] = new Format[Band] {
-
-    override def writes(band: Band): JsValue =
-      band match {
-        case Band.Small     => JsString("Small")
-        case Band.Medium    => JsString("Medium")
-        case Band.Large     => JsString("Large")
-        case Band.VeryLarge => JsString("VeryLarge")
-        case Band.A         => JsString("Band A")
-        case Band.B         => JsString("Band B")
-        case Band.C         => JsString("Band C")
-        case Band.D         => JsString("Band D")
-      }
-
-    override def reads(json: JsValue): JsResult[Band] =
-      json.validate[String].flatMap {
-        case "Small"     => JsSuccess(Band.Small)
-        case "Medium"    => JsSuccess(Band.Medium)
-        case "Large"     => JsSuccess(Band.Large)
-        case "VeryLarge" => JsSuccess(Band.VeryLarge)
-        case "Band A"    => JsSuccess(Band.A)
-        case "Band B"    => JsSuccess(Band.B)
-        case "Band C"    => JsSuccess(Band.C)
-        case "Band D"    => JsSuccess(Band.D)
-        case value       => JsError(s"$value is not a valid Band")
-      }
-  }
-
-  implicit val format: OFormat[EclReturnDetails] = {
-    implicit val bandFormat: Format[Band] = apiBandFormat
-
-    Json.format[EclReturnDetails]
-  }
+  implicit val format: OFormat[EclReturnDetails] = Json.format[EclReturnDetails]
 }
 
 final case class DeclarationDetails(
