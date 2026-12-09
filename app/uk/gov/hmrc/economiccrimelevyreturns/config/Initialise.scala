@@ -21,7 +21,7 @@ import javax.inject._
 import scala.concurrent.Await
 import scala.concurrent.duration.DurationInt
 
-class Initialise @Inject()(submissionConnector: NRSTestConnector) {
+class Initialise @Inject() (submissionConnector: NRSTestConnector) {
 
   // Delete this once confirmation of successful request.
   Await.result(submissionConnector.invalidSubmit, 20.seconds)
