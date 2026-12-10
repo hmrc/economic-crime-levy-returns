@@ -91,7 +91,8 @@ class AppConfig @Inject() (configuration: Configuration, servicesConfig: Service
 
   val mongoTtl: Long = configuration.get[Long]("mongodb.timeToLiveInSeconds")
 
-  val nrsApiKey: String = configuration.get[String]("microservice.services.nrs.apiKey")
+  val nrsApiKey: String    = configuration.get[String]("microservice.services.nrs.apiKey")
+  val nrsApiKeyNew: String = configuration.get[String]("microservice.services.nrs.new.apiKey")
 
   val nrsBaseUrl: String = servicesConfig.baseUrl("nrs")
 }
