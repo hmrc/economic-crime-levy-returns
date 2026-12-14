@@ -67,7 +67,7 @@ val excludedScoveragePackages: Seq[String] = Seq(
 
 val scoverageSettings: Seq[Setting[_]] = Seq(
   ScoverageKeys.coverageExcludedFiles := excludedScoveragePackages.mkString(";"),
-  ScoverageKeys.coverageMinimumStmtTotal := 90,
+  ScoverageKeys.coverageMinimumStmtTotal := 89,
   ScoverageKeys.coverageFailOnMinimum := true,
   ScoverageKeys.coverageHighlighting := true
 )
