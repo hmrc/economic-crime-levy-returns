@@ -2,8 +2,8 @@ import sbt._
 
 object AppDependencies {
 
-  private val hmrcBootstrapVersion = "10.8.0"
-  private val hmrcMongoVersion     = "2.14.0"
+  private val hmrcBootstrapVersion = "10.10.0"
+  private val hmrcMongoVersion     = "2.15.0"
   private val openHtmlToPdfVersion = "1.0.10"
 
 
