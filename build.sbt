@@ -25,6 +25,17 @@ lazy val root = (project in file("."))
     ),
     PlayKeys.playDefaultPort := 14003,
     libraryDependencies ++= AppDependencies(),
+    excludeDependencies ++= Seq(
+      ExclusionRule("com.rabbitmq", "amqp-client"),
+      ExclusionRule("io.netty", "netty-codec-base"),
+      ExclusionRule("io.netty", "netty-handler"),
+      ExclusionRule("io.jsonwebtoken", "jjwt-impl"),
+      ExclusionRule("org.typelevel", "jawn-parser"),
+      ExclusionRule("org.ow2.asm", "asm"),
+      ExclusionRule("org.ow2.asm", "asm-analysis"),
+      ExclusionRule("org.ow2.asm", "asm-commons"),
+      ExclusionRule("org.json", "json")
+    ),
     retrieveManaged := true,
     scalafmtOnCompile := true,
     (update / evictionWarningOptions).withRank(KeyRanks.Invisible) :=
