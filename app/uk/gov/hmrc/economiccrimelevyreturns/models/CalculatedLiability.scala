@@ -45,7 +45,6 @@ object Band {
       case "D"         => JsSuccess(D)
       case value       => JsError(s"$value is not a valid Band")
     }
-
     override def writes(o: Band): JsValue = JsString(o.toString)
   }
 }
