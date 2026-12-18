@@ -28,10 +28,6 @@ final case class EclReturnDetails(
   returnDate: String
 )
 
-//object EclReturnDetails {
-//  implicit val format: OFormat[EclReturnDetails] = Json.format[EclReturnDetails]
-//}
-
 object EclReturnDetails {
 
   private val apiBandFormat: Format[Band] = new Format[Band] {
